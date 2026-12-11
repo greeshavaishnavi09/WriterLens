@@ -49,3 +49,35 @@ class DataValidationConfig:
     fail_on_duplicate_reference: bool
 
     check_writer_split_overlap: bool
+
+
+
+
+@dataclass(frozen=True)
+class EDAConfig:
+
+    root_dir: Path
+    ingestion_dir: Path
+    validation_dir: Path
+
+    reports_dir: Path
+    plots_dir: Path
+    observations_dir: Path
+
+    inventory_file: Path
+    image_inspection_file: Path
+    xml_inspection_file: Path
+    writer_statistics_file: Path
+    resolved_references_file: Path
+
+    random_state: int
+    samples_per_category: int
+    analysis_split: str
+
+    min_image_width: int
+    min_image_height: int
+    min_ink_ratio: float
+    max_ink_ratio: float
+    min_contrast: float
+
+    generate_plots: bool

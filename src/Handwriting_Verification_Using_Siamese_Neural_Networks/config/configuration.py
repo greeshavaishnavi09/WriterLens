@@ -3,6 +3,7 @@ from Handwriting_Verification_Using_Siamese_Neural_Networks.constant import *
 from Handwriting_Verification_Using_Siamese_Neural_Networks.utils.common import read_yaml,create_directories
 from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataIngestionConfig
 from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataValidationConfig
+from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import EDAConfig
 
 
 # CONFIGURATION MANAGER
@@ -158,4 +159,102 @@ class ConfigurationManager:
         )
 
         return data_validation_config
+
+    def get_eda_config(self) -> EDAConfig:
+
+        config = self.config.eda
+
+        root_dir = Path(config.root_dir)
+        ingestion_dir = Path(config.ingestion_dir)
+        validation_dir = Path(config.validation_dir)
+
+        reports_dir = Path(config.reports_dir)
+        plots_dir = Path(config.plots_dir)
+        observations_dir = Path(config.observations_dir)
+
+        # Create output directories
+        for directory in [
+            root_dir,
+            reports_dir,
+            plots_dir,
+            observations_dir
+        ]:
+            directory.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+        # Define input artifact paths
+        inventory_file = (
+            ingestion_dir / config.inventory_file
+        )
+
+        image_inspection_file = (
+            ingestion_dir / config.image_inspection_file
+        )
+
+        xml_inspection_file = (
+            ingestion_dir / config.xml_inspection_file
+        )
+
+        writer_statistics_file = (
+            validation_dir / config.writer_statistics_file
+        )
+
+        resolved_references_file = (
+            validation_dir / config.resolved_references_file
+        )
+
+        # Verify that required artifacts exist
+        required_files = [
+            inventory_file,
+            image_inspection_file,
+            xml_inspection_file,
+            writer_statistics_file,
+            resolved_references_file
+        ]
+
+        for file_path in required_files:
+
+            if not file_path.is_file():
+
+                raise FileNotFoundError(
+                    f"Required EDA input not found: {file_path}"
+                )
+
+        eda_config = EDAConfig(
+
+            root_dir=root_dir,
+            ingestion_dir=ingestion_dir,
+            validation_dir=validation_dir,
+
+            reports_dir=reports_dir,
+            plots_dir=plots_dir,
+            observations_dir=observations_dir,
+
+            inventory_file=inventory_file,
+            image_inspection_file=image_inspection_file,
+            xml_inspection_file=xml_inspection_file,
+            writer_statistics_file=writer_statistics_file,
+            resolved_references_file=resolved_references_file,
+
+            random_state=int(config.random_state),
+
+            samples_per_category=int(
+                config.samples_per_category
+            ),
+
+            analysis_split=str(config.analysis_split),
+
+            min_image_width=int(config.min_image_width),
+            min_image_height=int(config.min_image_height),
+
+            min_ink_ratio=float(config.min_ink_ratio),
+            max_ink_ratio=float(config.max_ink_ratio),
+            min_contrast=float(config.min_contrast),
+
+            generate_plots=bool(config.generate_plots)
+        )
+
+        return eda_config
 
