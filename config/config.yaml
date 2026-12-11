@@ -26,3 +26,30 @@ data_validation:
   fail_on_missing_writer_id: true
   fail_on_duplicate_reference: false
   check_writer_split_overlap: false
+
+eda:
+  root_dir: artifacts/eda
+  ingestion_dir: artifacts/data_ingestion
+  validation_dir: artifacts/data_validation
+
+  reports_dir: artifacts/eda/reports
+  plots_dir: artifacts/eda/plots
+  observations_dir: artifacts/eda/observations
+
+  inventory_file: dataset_inventory.csv
+  image_inspection_file: image_inspection.csv
+  xml_inspection_file: xml_annotation_inspection.csv
+  writer_statistics_file: writer_statistics.csv
+  resolved_references_file: resolved_image_references.csv
+
+  random_state: 42
+  samples_per_category: 150
+  analysis_split: train
+
+  min_image_width: 20
+  min_image_height: 20
+  min_ink_ratio: 0.005
+  max_ink_ratio: 0.80
+  min_contrast: 10.0
+
+  generate_plots: true
