@@ -1,0 +1,30 @@
+# Core Data Processing
+numpy
+pandas
+
+# Image Processing
+Pillow
+opencv-python
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Configuration Management
+PyYAML
+python-box
+ensure
+
+# Progress Tracking
+tqdm
+
+# Jupyter Notebook
+jupyter
+ipykernel
+
+# Deep Learning
+torch
+torchvision
+
+# Testing
+pytest
