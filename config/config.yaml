@@ -53,3 +53,50 @@ eda:
   min_contrast: 10.0
 
   generate_plots: true
+
+
+data_transformation:
+
+  root_dir: artifacts/data_transformation
+
+  # Input artifact directories
+  ingestion_dir: artifacts/data_ingestion
+  validation_dir: artifacts/data_validation
+  eda_dir: artifacts/eda/reports
+
+  # Input artifact files
+  image_inspection_file: image_inspection.csv
+  xml_inspection_file: xml_annotation_inspection.csv
+  resolved_reference_file: resolved_image_references.csv
+  writer_statistics_file: writer_statistics.csv
+
+  filename_identity_file: filename_identity_audit.csv
+  page_writer_identity_file: page_writer_identity_audit.csv
+  quality_sample_file: training_image_quality_sample.csv
+  eda_report_file: eda_report.json
+
+  # Preprocessing output directories
+  reports_dir: artifacts/data_transformation/reports
+  plots_dir: artifacts/data_transformation/plots
+  samples_dir: artifacts/data_transformation/samples
+
+  # Processed dataset directories
+  processed_data_dir: artifacts/processed_data
+
+  train_dir: artifacts/processed_data/train
+  validation_data_dir: artifacts/processed_data/validation
+  test_dir: artifacts/processed_data/test
+
+  # Output metadata files
+  train_metadata_file: train_metadata.csv
+  validation_metadata_file: validation_metadata.csv
+  test_metadata_file: test_metadata.csv
+
+  # Output report files
+  preprocessing_summary_file: preprocessing_summary.json
+  dataset_split_summary_file: dataset_split_summary.csv
+  writer_split_audit_file: writer_split_audit.csv
+  image_processing_errors_file: image_processing_errors.csv
+  excluded_images_file: excluded_images.csv
+  normalization_statistics_file: normalization_statistics.json
+  processed_image_manifest_file: processed_image_manifest.csv

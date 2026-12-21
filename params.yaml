@@ -8,3 +8,155 @@ data:
   test_split: testset
   validation_size: 0.15
   preserve_original_split: true
+
+
+# Phase 04: Image Preprocessing Parameters
+
+data_preprocessing:
+
+  # Reproducibility
+  random_seed: 42
+
+  # Dataset configuration
+  dataset:
+    primary_category: lines
+
+    available_categories:
+      - pages
+      - lines
+      - words
+
+    preserve_original_test_split: true
+    writer_independent_split: true
+    validation_ratio: 0.20
+
+  # Image configuration
+  image:
+    color_mode: grayscale
+    output_format: png
+    target_height: 128
+    target_width: 1024
+    preserve_aspect_ratio: true
+    padding_value: 255
+    downscale_interpolation: area
+    upscale_interpolation: linear
+    allow_upscaling: true
+
+  # Image quality configuration
+  quality:
+    skip_invalid_images: true
+    verify_writer_identity: true
+    verify_parent_page: true
+    exclude_review_flagged_images: false
+    exclude_confirmed_invalid_samples: true
+    use_xml_dimensions: false
+    use_xml_coordinates: false
+
+  # Grayscale conversion
+  grayscale:
+    enabled: true
+
+  # Noise reduction
+  noise_reduction:
+    enabled: false
+    method: gaussian
+    kernel_size: 3
+
+  # Contrast enhancement
+  contrast_enhancement:
+    enabled: false
+    method: clahe
+    clip_limit: 2.0
+    tile_grid_size:
+      - 8
+      - 8
+
+  # Image thresholding
+  thresholding:
+    enabled: false
+    method: otsu
+    threshold_value: 127
+    max_value: 255
+    adaptive_block_size: 11
+    adaptive_c: 2
+
+  # Morphological operations
+  morphology:
+    enabled: false
+    operation: opening
+    kernel_size: 3
+    iterations: 1
+
+  # Foreground cropping
+  foreground_cropping:
+    enabled: false
+    margin: 5
+
+  # Skew correction
+  deskewing:
+    enabled: false
+    max_angle: 10
+
+  # Pixel normalization
+  normalization:
+    enabled: true
+    scale_to_unit_range: true
+    compute_training_statistics: true
+    standardization_enabled: false
+
+  # Training-only data augmentation
+  augmentation:
+    enabled: true
+    apply_to_training_only: true
+
+    random_rotation:
+      enabled: true
+      degrees: 3
+      probability: 0.30
+
+    random_translation:
+      enabled: true
+      horizontal: 0.02
+      vertical: 0.02
+      probability: 0.30
+
+    random_scaling:
+      enabled: true
+      scale_range:
+        - 0.95
+        - 1.05
+      probability: 0.30
+
+    brightness_adjustment:
+      enabled: true
+      factor: 0.10
+      probability: 0.20
+
+    contrast_adjustment:
+      enabled: true
+      factor: 0.10
+      probability: 0.20
+
+    horizontal_flip:
+      enabled: false
+
+    vertical_flip:
+      enabled: false
+
+  # Dataset processing
+  processing:
+    overwrite_existing: false
+    save_processed_images: true
+    save_metadata: true
+    save_sample_visualizations: true
+    visualization_samples: 10
+    log_interval: 500
+
+  # Validation
+  validation:
+    check_writer_overlap: true
+    check_image_dimensions: true
+    check_image_channels: true
+    check_duplicate_paths: true
+    check_split_consistency: true
+    fail_on_writer_leakage: true
