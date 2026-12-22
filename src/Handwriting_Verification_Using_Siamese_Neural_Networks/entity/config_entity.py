@@ -81,3 +81,71 @@ class EDAConfig:
     min_contrast: float
 
     generate_plots: bool
+
+
+@dataclass(frozen=True)
+class DataTransformationConfig:
+
+    # Root directory
+    root_dir: Path
+
+    # Input artifact directories
+    ingestion_dir: Path
+    validation_dir: Path
+    eda_dir: Path
+
+    # Input artifact files
+    image_inspection_file: Path
+    xml_inspection_file: Path
+    resolved_reference_file: Path
+    writer_statistics_file: Path
+
+    filename_identity_file: Path
+    page_writer_identity_file: Path
+    quality_sample_file: Path
+    eda_report_file: Path
+
+    # Output artifact directories
+    reports_dir: Path
+    plots_dir: Path
+    samples_dir: Path
+
+    # Processed dataset directories
+    processed_data_dir: Path
+
+    train_dir: Path
+    validation_data_dir: Path
+    test_dir: Path
+
+    # Output metadata files
+    train_metadata_file: Path
+    validation_metadata_file: Path
+    test_metadata_file: Path
+
+    # Output report files
+    preprocessing_summary_file: Path
+    dataset_split_summary_file: Path
+    writer_split_audit_file: Path
+    image_processing_errors_file: Path
+    excluded_images_file: Path
+    normalization_statistics_file: Path
+    processed_image_manifest_file: Path
+
+    # Reproducibility
+    random_seed: int
+
+    # Transformation parameter groups
+    dataset: dict
+    image: dict
+    quality: dict
+    grayscale: dict
+    noise_reduction: dict
+    contrast_enhancement: dict
+    thresholding: dict
+    morphology: dict
+    foreground_cropping: dict
+    deskewing: dict
+    normalization: dict
+    augmentation: dict
+    processing: dict
+    validation: dict
