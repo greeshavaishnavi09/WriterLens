@@ -12,7 +12,7 @@ data:
 
 # Phase 04: Image Preprocessing Parameters
 
-data_preprocessing:
+data_transformation::
 
   # Reproducibility
   random_seed: 42
