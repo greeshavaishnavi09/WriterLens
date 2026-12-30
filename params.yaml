@@ -12,7 +12,7 @@ data:
 
 # Phase 04: Image Preprocessing Parameters
 
-data_transformation::
+data_transformation:
 
   # Reproducibility
   random_seed: 42
@@ -151,6 +151,9 @@ data_transformation::
     save_sample_visualizations: true
     visualization_samples: 10
     log_interval: 500
+    max_images_per_run: 10
+    checkpoint_interval: 1
+    opencv_threads: 1
 
   # Validation
   validation:
