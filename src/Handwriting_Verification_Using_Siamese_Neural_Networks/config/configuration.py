@@ -4,6 +4,7 @@ from Handwriting_Verification_Using_Siamese_Neural_Networks.utils.common import 
 from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataIngestionConfig
 from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataValidationConfig
 from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import EDAConfig
+from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataTransformationConfig
 
 
 # CONFIGURATION MANAGER
@@ -257,4 +258,254 @@ class ConfigurationManager:
         )
 
         return eda_config
+
+    # Configuration Manager
+
+from pathlib import Path
+
+from Handwriting_Verification_Using_Siamese_Neural_Networks.constant import *
+
+from Handwriting_Verification_Using_Siamese_Neural_Networks.utils.common import (
+    read_yaml,
+    create_directories
+)
+
+
+class ConfigurationManager:
+
+    def __init__(
+        self,
+        config_filepath=CONFIG_FILE_PATH,
+        params_filepath=PARAMS_FILE_PATH
+    ):
+
+        self.config = read_yaml(config_filepath)
+
+        self.params = read_yaml(params_filepath)
+
+        create_directories([
+            self.config.artifacts_root
+        ])
+
+
+
+    def get_data_transformation_config(self) -> DataTransformationConfig:
+
+        # Load data transformation configuration
+        config = self.config.data_transformation
+
+        # Load data transformation parameters
+        params = self.params.data_transformation
+
+        # Input artifact directories
+        ingestion_dir = Path(config.ingestion_dir)
+        validation_dir = Path(config.validation_dir)
+        eda_dir = Path(config.eda_dir)
+
+        # Output artifact directories
+        root_dir = Path(config.root_dir)
+        reports_dir = Path(config.reports_dir)
+        plots_dir = Path(config.plots_dir)
+        samples_dir = Path(config.samples_dir)
+
+        # Processed dataset directories
+        processed_data_dir = Path(config.processed_data_dir)
+
+        train_dir = Path(config.train_dir)
+        validation_data_dir = Path(config.validation_data_dir)
+        test_dir = Path(config.test_dir)
+
+        # Input artifact files
+        image_inspection_file = (
+            ingestion_dir / config.image_inspection_file
+        )
+
+        xml_inspection_file = (
+            ingestion_dir / config.xml_inspection_file
+        )
+
+        resolved_reference_file = (
+            validation_dir / config.resolved_reference_file
+        )
+
+        writer_statistics_file = (
+            validation_dir / config.writer_statistics_file
+        )
+
+        filename_identity_file = (
+            eda_dir / config.filename_identity_file
+        )
+
+        page_writer_identity_file = (
+            eda_dir / config.page_writer_identity_file
+        )
+
+        quality_sample_file = (
+            eda_dir / config.quality_sample_file
+        )
+
+        eda_report_file = (
+            eda_dir / config.eda_report_file
+        )
+
+        # Verify required input artifacts
+        required_files = [
+            image_inspection_file,
+            xml_inspection_file,
+            resolved_reference_file,
+            writer_statistics_file,
+            filename_identity_file,
+            page_writer_identity_file,
+            quality_sample_file,
+            eda_report_file
+        ]
+
+        for file_path in required_files:
+
+            if not file_path.is_file():
+
+                raise FileNotFoundError(
+                    f"Required input artifact not found: {file_path}"
+                )
+
+        # Create required output directories
+        directories = [
+            root_dir,
+            reports_dir,
+            plots_dir,
+            samples_dir,
+            processed_data_dir,
+            train_dir,
+            validation_data_dir,
+            test_dir
+        ]
+
+        for directory in directories:
+
+            directory.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+        # Initialize Data Transformation configuration
+        data_transformation_config = DataTransformationConfig(
+
+            # Root directory
+            root_dir=root_dir,
+
+            # Input artifact directories
+            ingestion_dir=ingestion_dir,
+            validation_dir=validation_dir,
+            eda_dir=eda_dir,
+
+            # Input artifact files
+            image_inspection_file=image_inspection_file,
+            xml_inspection_file=xml_inspection_file,
+            resolved_reference_file=resolved_reference_file,
+            writer_statistics_file=writer_statistics_file,
+
+            filename_identity_file=filename_identity_file,
+            page_writer_identity_file=page_writer_identity_file,
+            quality_sample_file=quality_sample_file,
+            eda_report_file=eda_report_file,
+
+            # Output artifact directories
+            reports_dir=reports_dir,
+            plots_dir=plots_dir,
+            samples_dir=samples_dir,
+
+            # Processed dataset directories
+            processed_data_dir=processed_data_dir,
+
+            train_dir=train_dir,
+            validation_data_dir=validation_data_dir,
+            test_dir=test_dir,
+
+            # Output metadata files
+            train_metadata_file=(
+                processed_data_dir / config.train_metadata_file
+            ),
+
+            validation_metadata_file=(
+                processed_data_dir / config.validation_metadata_file
+            ),
+
+            test_metadata_file=(
+                processed_data_dir / config.test_metadata_file
+            ),
+
+            # Output report files
+            preprocessing_summary_file=(
+                reports_dir / config.preprocessing_summary_file
+            ),
+
+            dataset_split_summary_file=(
+                reports_dir / config.dataset_split_summary_file
+            ),
+
+            writer_split_audit_file=(
+                reports_dir / config.writer_split_audit_file
+            ),
+
+            image_processing_errors_file=(
+                reports_dir / config.image_processing_errors_file
+            ),
+
+            excluded_images_file=(
+                reports_dir / config.excluded_images_file
+            ),
+
+            normalization_statistics_file=(
+                reports_dir / config.normalization_statistics_file
+            ),
+
+            processed_image_manifest_file=(
+                reports_dir / config.processed_image_manifest_file
+            ),
+
+            # Reproducibility
+            random_seed=int(params.random_seed),
+
+            # Dataset parameters
+            dataset=dict(params.dataset),
+
+            # Image parameters
+            image=dict(params.image),
+
+            # Image quality parameters
+            quality=dict(params.quality),
+
+            # Image transformation parameters
+            grayscale=dict(params.grayscale),
+
+            noise_reduction=dict(params.noise_reduction),
+
+            contrast_enhancement=dict(
+                params.contrast_enhancement
+            ),
+
+            thresholding=dict(params.thresholding),
+
+            morphology=dict(params.morphology),
+
+            foreground_cropping=dict(
+                params.foreground_cropping
+            ),
+
+            deskewing=dict(params.deskewing),
+
+            # Normalization parameters
+            normalization=dict(params.normalization),
+
+            # Data augmentation parameters
+            augmentation=dict(params.augmentation),
+
+            # Dataset processing parameters
+            processing=dict(params.processing),
+
+            # Validation parameters
+            validation=dict(params.validation)
+        )
+
+        return data_transformation_config
 

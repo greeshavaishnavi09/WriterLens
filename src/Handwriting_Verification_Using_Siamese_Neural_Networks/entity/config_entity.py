@@ -83,6 +83,11 @@ class EDAConfig:
     generate_plots: bool
 
 
+# entity
+
+from dataclasses import dataclass
+from pathlib import Path
+
 @dataclass(frozen=True)
 class DataTransformationConfig:
 
