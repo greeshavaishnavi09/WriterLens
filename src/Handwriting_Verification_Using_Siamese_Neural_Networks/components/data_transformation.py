@@ -17,6 +17,7 @@ import pandas as pd
 from pathlib import Path
 from PIL import Image
 from sklearn.model_selection import train_test_split
+from Handwriting_Verification_Using_Siamese_Neural_Networks.entity.config_entity import DataTransformationConfig
 
 from Handwriting_Verification_Using_Siamese_Neural_Networks.logging import logger
 
