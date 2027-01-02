@@ -28,3 +28,5 @@ torchvision
 
 # Testing
 pytest
+
+scikit-learn
